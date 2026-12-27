@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MaxLab · Digital & AI — Скоро открытие | maxlabpro.ru</title>
+  <meta name="description" content="MaxLab — AI-разработка и цифровые решения. Скоро открытие на maxlabpro.ru." />
+  <meta name="theme-color" content="#050812" id="metaThemeColor" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='64' y2='64' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%2322D3EE'/%3E%3Cstop offset='100%25' stop-color='%237C3AED'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23050812'/%3E%3Cpolygon points='32,8 54,20 32,32 10,20' fill='%2322D3EE'/%3E%3Cpolygon points='10,22 32,34 32,56 22,50 22,38 14,44 10,42' fill='url(%23g)'/%3E%3Cpolygon points='54,22 32,34 32,56 42,50 42,38 50,44 54,42' fill='%237C3AED'/%3E%3C/svg%3E" />
+
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg: #050812;
+      --bg-glow-a: rgba(34, 211, 238, 0.14);
+      --bg-glow-b: rgba(79, 70, 229, 0.11);
+      --text-primary: #ffffff;
+      --text-secondary: #94a3b8;
+      --text-muted: rgba(148, 163, 184, 0.68);
+      --accent-cyan: #22d3ee;
+      --accent-indigo: #7c3aed;
+      --glass-bg: rgba(15, 23, 42, 0.56);
+      --glass-border: rgba(148, 163, 184, 0.2);
+      --glass-hover: rgba(34, 211, 238, 0.14);
+      --pill-text: #e2e8f0;
+      --status-bg: rgba(15, 23, 42, 0.68);
+      --status-border: rgba(34, 211, 238, 0.34);
+      --status-dot: #22d3ee;
+      --xray-accent: #22d3ee;
+      --xray-bg: rgba(34, 211, 238, 0.16);
+      --hud-tag-bg: rgba(5, 8, 18, 0.72);
+      --hud-tag-border: rgba(34, 211, 238, 0.45);
+      --hud-tag-text: #67e8f9;
+      --shadow-glass: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --flash-color: rgba(186, 244, 255, 0.92);
+      --wordmark-shadow: 0 8px 34px rgba(34, 211, 238, 0.18);
+    }
+
+    [data-theme="light"] {
+      --bg: #eef3f9;
+      --bg-glow-a: rgba(2, 132, 199, 0.14);
+      --bg-glow-b: rgba(29, 78, 216, 0.09);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: rgba(51, 65, 85, 0.74);
+      --accent-cyan: #0284c7;
+      --accent-indigo: #1d4ed8;
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(15, 23, 42, 0.14);
+      --glass-hover: rgba(2, 132, 199, 0.12);
+      --pill-text: #0f172a;
+      --status-bg: rgba(255, 255, 255, 0.84);
+      --status-border: rgba(29, 78, 216, 0.32);
+      --status-dot: #1d4ed8;
+      --xray-accent: #1d4ed8;
+      --xray-bg: rgba(29, 78, 216, 0.12);
+      --hud-tag-bg: rgba(255, 255, 255, 0.88);
+      --hud-tag-border: rgba(29, 78, 216, 0.42);
+      --hud-tag-text: #1e3a8a;
+      --shadow-glass: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --flash-color: rgba(2, 132, 199, 0.35);
+      --wordmark-shadow: 0 8px 26px rgba(2, 132, 199, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+      transition: background-color 0.45s ease, color 0.35s ease;
+    }
+
+    /* Ambient volumetric glow */
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 56% 52% at 50% 42%, var(--bg-glow-a) 0%, transparent 62%),
+        radial-gradient(ellipse 46% 42% at 54% 52%, var(--bg-glow-b) 0%, transparent 68%),
+        var(--bg);
+      transition: background 0.45s ease;
+    }
+
+    /* Subtle engineering X-Ray grid overlay */
+    .xray-backdrop-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+      background-image:
+        linear-gradient(to right, rgba(34, 211, 238, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(34, 211, 238, 0.08) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at 50% 45%, black 22%, transparent 78%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, black 22%, transparent 78%);
+    }
+
+    [data-theme="light"] .xray-backdrop-grid {
+      background-image:
+        linear-gradient(to right, rgba(29, 78, 216, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(29, 78, 216, 0.12) 1px, transparent 1px);
+    }
+
+    body.xray-active .xray-backdrop-grid {
+      opacity: 1;
+    }
+
+    /* Adaptive 2D neural background canvas */
+    #neural-bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+      display: block;
+    }
+
+    /* WebGL 3D scene canvas */
+    #webgl-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #webgl-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* Optical screen flash synced with 3x3x3 -> M-Cube assembly */
+    .energy-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 41%, var(--flash-color) 0%, rgba(56, 189, 248, 0.35) 36%, transparent 72%);
+      mix-blend-mode: screen;
+    }
+
+    [data-theme="light"] .energy-flash {
+      mix-blend-mode: normal;
+    }
+
+    /* Top bar */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: max(16px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) 12px max(18px, env(safe-area-inset-left));
+      pointer-events: none;
+    }
+
+    .brand-chip {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 14px 7px 10px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow-glass);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      transition: border-color 0.25s ease, background-color 0.35s ease;
+    }
+
+    .brand-chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 10px var(--accent-cyan);
+    }
+
+    .controls {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .glass-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow-glass);
+      color: var(--pill-text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.18s ease, border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .glass-btn:hover {
+      border-color: var(--accent-cyan);
+      background: var(--glass-hover);
+      transform: translateY(-1px);
+    }
+
+    .glass-btn:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .glass-btn.icon-only {
+      width: 36px;
+      padding: 0;
+    }
+
+    .glass-btn.active {
+      border-color: var(--xray-accent);
+      background: var(--xray-bg);
+      color: var(--xray-accent);
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.24), var(--shadow-glass);
+    }
+
+    [data-theme="light"] .glass-btn.active {
+      box-shadow: 0 0 20px rgba(29, 78, 216, 0.18), var(--shadow-glass);
+    }
+
+    .btn-icon {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Engineering HUD callouts visible only in X-Ray mode */
+    .xray-hud {
+      position: fixed;
+      inset: 0;
+      z-index: 8;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    body.xray-active .xray-hud {
+      opacity: 1;
+    }
+
+    .hud-tag {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--hud-tag-bg);
+      border: 1px solid var(--hud-tag-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--hud-tag-text);
+      font-family: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .hud-tag::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    .hud-tag.t1 {
+      top: 24%;
+      left: max(16px, calc(50% - 270px));
+    }
+
+    .hud-tag.t2 {
+      top: 38%;
+      right: max(16px, calc(50% - 280px));
+    }
+
+    .hud-tag.t3 {
+      top: 52%;
+      left: max(16px, calc(50% - 260px));
+    }
+
+    @media (max-width: 640px) {
+      .hud-tag {
+        font-size: 9px;
+        padding: 4px 8px;
+        letter-spacing: 0.08em;
+      }
+      .hud-tag.t1 { top: 15%; left: 14px; }
+      .hud-tag.t2 { top: 21%; right: 14px; }
+      .hud-tag.t3 { top: 53%; left: 50%; transform: translateX(-50%); }
+    }
+
+    /* Main hero typography block positioned cleanly below the 3D cube */
+    .hero-copy {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: clamp(46px, 11vh, 96px);
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(22px) scale(0.985);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-copy.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .wordmark {
+      font-size: clamp(42px, 8.2vw, 72px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 0.98;
+      color: var(--text-primary);
+      text-shadow: var(--wordmark-shadow);
+    }
+
+    .tagline {
+      margin-top: 10px;
+      font-size: clamp(11px, 1.8vw, 14px);
+      font-weight: 700;
+      letter-spacing: 0.44em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      padding-left: 0.44em;
+    }
+
+    .descriptor {
+      margin-top: 12px;
+      font-size: clamp(13px, 2vw, 16px);
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+    }
+
+    .status-pill {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--status-bg);
+      border: 1px solid var(--status-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow-glass);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+
+    .status-pulse {
+      position: relative;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--status-dot);
+      box-shadow: 0 0 12px var(--status-dot);
+      flex-shrink: 0;
+    }
+
+    .status-pulse::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px solid var(--status-dot);
+      opacity: 0;
+      animation: pulseRing 2.2s ease-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.75); opacity: 0.8; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .status-sep {
+      opacity: 0.4;
+    }
+
+    .status-domain {
+      text-transform: none;
+      letter-spacing: 0.04em;
+      color: var(--accent-cyan);
+    }
+
+    /* Bottom subtle hint */
+    .hint {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      z-index: 12;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+      padding: 0 16px;
+    }
+
+    .hint.visible {
+      opacity: 0.78;
+    }
+
+    .hint.dimmed {
+      opacity: 0.28;
+    }
+
+    /* Static SVG fallback if WebGL or Three.js CDN is unavailable */
+    .svg-fallback {
+      position: fixed;
+      top: 38%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      display: none;
+      pointer-events: none;
+      filter: drop-shadow(0 20px 55px rgba(34, 211, 238, 0.28));
+      animation: floatFallback 4.6s ease-in-out infinite;
+    }
+
+    body.use-fallback .svg-fallback {
+      display: block;
+    }
+
+    body.use-fallback #webgl-canvas {
+      display: none;
+    }
+
+    @keyframes floatFallback {
+      0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+      50% { transform: translate(-50%, -50%) translateY(-10px); }
+    }
+
+    @media (max-width: 520px) {
+      .topbar {
+        padding: max(12px, env(safe-area-inset-top)) 12px 10px 12px;
+      }
+      .brand-chip {
+        padding: 6px 11px 6px 8px;
+        font-size: 12px;
+      }
+      .glass-btn {
+        height: 34px;
+        padding: 0 10px;
+        font-size: 11px;
+      }
+      .glass-btn.icon-only {
+        width: 34px;
+      }
+      .hero-copy {
+        bottom: clamp(44px, 10vh, 72px);
+      }
+      .status-pill {
+        padding: 7px 14px;
+        font-size: 10px;
+        gap: 7px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .status-pulse::after { animation: none; }
+      .svg-fallback { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <div class="xray-backdrop-grid" aria-hidden="true"></div>
+
+  <!-- Adaptive 2D neural background -->
+  <canvas id="neural-bg" aria-hidden="true"></canvas>
+
+  <!-- Main Three.js WebGL 3D scene -->
+  <canvas id="webgl-canvas" role="img" aria-label="Интерактивный 3D-куб MaxLab"></canvas>
+
+  <!-- Optical flash overlay during 3x3x3 -> M-Cube transition -->
+  <div class="energy-flash" id="energyFlash" aria-hidden="true"></div>
+
+  <!-- Offline / No-WebGL SVG Fallback -->
+  <div class="svg-fallback" aria-hidden="true">
+    <svg width="210" height="210" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="fb-top" x1="20" y1="12" x2="100" y2="56" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#5EEAD4" />
+          <stop offset="55%" stop-color="#22D3EE" />
+          <stop offset="100%" stop-color="#38BDF8" />
+        </linearGradient>
+        <linearGradient id="fb-left" x1="14" y1="40" x2="60" y2="106" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#22D3EE" />
+          <stop offset="100%" stop-color="#2563EB" />
+        </linearGradient>
+        <linearGradient id="fb-right" x1="60" y1="48" x2="106" y2="104" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#3B82F6" />
+          <stop offset="100%" stop-color="#7C3AED" />
+        </linearGradient>
+        <linearGradient id="fb-core" x1="60" y1="74" x2="60" y2="108" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#1E3A8A" />
+          <stop offset="100%" stop-color="#4F46E5" />
+        </linearGradient>
+      </defs>
+      <polygon points="60,12 104,37 60,62 16,37" fill="url(#fb-top)" />
+      <polygon points="16,42 36,54 60,72 60,92 38,76 38,100 16,87" fill="url(#fb-left)" />
+      <polygon points="104,42 84,54 60,72 60,92 82,76 82,100 104,87" fill="url(#fb-right)" />
+      <polygon points="60,82 78,99 60,109 42,99" fill="url(#fb-core)" />
+    </svg>
+  </div>
+
+  <!-- Top Controls -->
+  <header class="topbar">
+    <div class="brand-chip">
+      <svg width="22" height="22" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="nav-top" x1="10" y1="8" x2="54" y2="30" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#5EEAD4" />
+            <stop offset="100%" stop-color="#22D3EE" />
+          </linearGradient>
+          <linearGradient id="nav-left" x1="10" y1="22" x2="32" y2="56" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#22D3EE" />
+            <stop offset="100%" stop-color="#2563EB" />
+          </linearGradient>
+          <linearGradient id="nav-right" x1="32" y1="26" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#3B82F6" />
+            <stop offset="100%" stop-color="#7C3AED" />
+          </linearGradient>
+        </defs>
+        <polygon points="32,7 55,20 32,33 9,20" fill="url(#nav-top)" />
+        <polygon points="9,23 20,29 32,39 32,49 21,41 21,54 9,47" fill="url(#nav-left)" />
+        <polygon points="55,23 44,29 32,39 32,49 43,41 43,54 55,47" fill="url(#nav-right)" />
+      </svg>
+      <span>maxlabpro.ru</span>
+      <span class="brand-chip-dot" aria-hidden="true"></span>
+    </div>
+
+    <div class="controls">
+      <button type="button" class="glass-btn" id="replayBtn" title="Повторить анимацию сборки">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        <span>Сборка</span>
+      </button>
+
+      <button type="button" class="glass-btn" id="xrayBtn" aria-pressed="false" title="Рентген-режим архитектуры">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z" />
+          <path d="M3 7l9 5 9-5" />
+          <path d="M12 22V12" />
+        </svg>
+        <span>X-Ray</span>
+      </button>
+
+      <button type="button" class="glass-btn icon-only" id="themeBtn" aria-label="Переключить тему" title="Сменить тему Dark / Light">
+        <svg class="btn-icon" id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.5" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+        </svg>
+        <svg class="btn-icon" id="themeIconMoon" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- X-Ray Engineering Callouts -->
+  <div class="xray-hud" aria-hidden="true">
+    <div class="hud-tag t1">WEBGL 3D</div>
+    <div class="hud-tag t2">AI-CORE</div>
+    <div class="hud-tag t3">MAXLABPRO.RU</div>
+  </div>
+
+  <!-- Hero Title & Coming Soon Status -->
+  <main class="hero-copy" id="heroCopy">
+    <h1 class="wordmark">MaxLab</h1>
+    <p class="tagline">DIGITAL &amp; AI</p>
+    <p class="descriptor">AI-разработка · Цифровые решения</p>
+    <div class="status-pill">
+      <span class="status-pulse" aria-hidden="true"></span>
+      <span>СКОРО ОТКРЫТИЕ</span>
+      <span class="status-sep">·</span>
+      <span class="status-domain">maxlabpro.ru</span>
+    </div>
+  </main>
+
+  <p class="hint" id="interactionHint">Потяни куб для вращения · Нажми для трансформации</p>
+
+  <!-- Load Three.js with automatic CDN fallback -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================
+         1. THEME & UI STATE
+         ===================================================== */
+      const rootEl = document.documentElement;
+      const bodyEl = document.body;
+      const metaTheme = document.getElementById("metaThemeColor");
+      const themeBtn = document.getElementById("themeBtn");
+      const themeIconSun = document.getElementById("themeIconSun");
+      const themeIconMoon = document.getElementById("themeIconMoon");
+      const xrayBtn = document.getElementById("xrayBtn");
+      const replayBtn = document.getElementById("replayBtn");
+      const heroCopy = document.getElementById("heroCopy");
+      const hintEl = document.getElementById("interactionHint");
+      const flashEl = document.getElementById("energyFlash");
+
+      let currentTheme = "dark";
+      let xrayActive = false;
+      let onThemeChangedCallback = null;
+      let onReplayCallback = null;
+
+      function applyTheme(theme) {
+        currentTheme = theme === "light" ? "light" : "dark";
+        rootEl.setAttribute("data-theme", currentTheme);
+        if (metaTheme) {
+          metaTheme.setAttribute("content", currentTheme === "light" ? "#eef3f9" : "#050812");
+        }
+        if (currentTheme === "light") {
+          themeIconSun.style.display = "none";
+          themeIconMoon.style.display = "block";
+        } else {
+          themeIconSun.style.display = "block";
+          themeIconMoon.style.display = "none";
+        }
+        if (typeof onThemeChangedCallback === "function") {
+          onThemeChangedCallback(currentTheme);
+        }
+      }
+
+      themeBtn.addEventListener("click", function () {
+        applyTheme(currentTheme === "dark" ? "light" : "dark");
+      });
+
+      xrayBtn.addEventListener("click", function () {
+        xrayActive = !xrayActive;
+        bodyEl.classList.toggle("xray-active", xrayActive);
+        xrayBtn.classList.toggle("active", xrayActive);
+        xrayBtn.setAttribute("aria-pressed", String(xrayActive));
+      });
+
+      replayBtn.addEventListener("click", function () {
+        if (typeof onReplayCallback === "function") {
+          onReplayCallback();
+        }
+      });
+
+      /* =====================================================
+         2. ADAPTIVE GRAVITATIONAL NEURAL FIELD (<canvas>)
+            Hard-bound to data-theme for crisp contrast in both
+            Dark Cyber and Light Frost themes.
+         ===================================================== */
+      const neuralCanvas = document.getElementById("neural-bg");
+      const nCtx = neuralCanvas.getContext("2d");
+      let nw = 0;
+      let nh = 0;
+      let nDpr = 1;
+      const pointer = { x: -9999, y: -9999, active: false };
+      let nodes = [];
+
+      function getNeuralPalette() {
+        const theme = rootEl.getAttribute("data-theme");
+        if (theme === "light") {
+          return {
+            nodeColor: "rgba(15, 23, 42, 0.58)",
+            nodeAccent: "rgba(29, 78, 216, 0.85)",
+            lineRGB: "15, 23, 42",
+            lineAccentRGB: "29, 78, 216",
+            maxLineAlpha: 0.32,
+            accentAlpha: 0.45
+          };
+        }
+        return {
+          nodeColor: "rgba(56, 189, 248, 0.58)",
+          nodeAccent: "rgba(34, 211, 238, 0.92)",
+          lineRGB: "56, 189, 248",
+          lineAccentRGB: "124, 58, 237",
+          maxLineAlpha: 0.22,
+          accentAlpha: 0.36
+        };
+      }
+
+      function initNeuralNodes() {
+        nDpr = Math.min(window.devicePixelRatio || 1, 2);
+        nw = window.innerWidth;
+        nh = window.innerHeight;
+        neuralCanvas.width = Math.floor(nw * nDpr);
+        neuralCanvas.height = Math.floor(nh * nDpr);
+        neuralCanvas.style.width = nw + "px";
+        neuralCanvas.style.height = nh + "px";
+        nCtx.setTransform(nDpr, 0, 0, nDpr, 0, 0);
+
+        const count = nw < 640 ? 34 : 58;
+        nodes = [];
+        for (let i = 0; i < count; i++) {
+          nodes.push({
+            x: Math.random() * nw,
+            y: Math.random() * nh,
+            vx: (Math.random() - 0.5) * 0.32,
+            vy: (Math.random() - 0.5) * 0.32,
+            r: 1.2 + Math.random() * 1.4,
+            accent: i % 5 === 0
+          });
+        }
+      }
+
+      function tickNeural() {
+        const pal = getNeuralPalette();
+        const linkDist = nw < 640 ? 115 : 155;
+        const magnetDist = 170;
+
+        nCtx.clearRect(0, 0, nw, nh);
+
+        for (let i = 0; i < nodes.length; i++) {
+          const p = nodes[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < -10) p.x = nw + 10;
+          if (p.x > nw + 10) p.x = -10;
+          if (p.y < -10) p.y = nh + 10;
+          if (p.y > nh + 10) p.y = -10;
+
+          if (pointer.active) {
+            const dx = pointer.x - p.x;
+            const dy = pointer.y - p.y;
+            const d = Math.hypot(dx, dy);
+            if (d > 10 && d < magnetDist) {
+              const force = (1 - d / magnetDist) * 0.018;
+              p.x += dx * force;
+              p.y += dy * force;
+            }
+          }
+        }
+
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            const dist = Math.hypot(a.x - b.x, a.y - b.y);
+            if (dist < linkDist) {
+              const t = 1 - dist / linkDist;
+              const isAcc = a.accent || b.accent;
+              const rgb = isAcc ? pal.lineAccentRGB : pal.lineRGB;
+              const alpha = t * (isAcc ? pal.accentAlpha : pal.maxLineAlpha);
+              nCtx.strokeStyle = "rgba(" + rgb + "," + alpha.toFixed(3) + ")";
+              nCtx.lineWidth = isAcc ? 1.05 : 0.78;
+              nCtx.beginPath();
+              nCtx.moveTo(a.x, a.y);
+              nCtx.lineTo(b.x, b.y);
+              nCtx.stroke();
+            }
+          }
+
+          if (pointer.active) {
+            const pd = Math.hypot(a.x - pointer.x, a.y - pointer.y);
+            if (pd < magnetDist) {
+              const pt = 1 - pd / magnetDist;
+              nCtx.strokeStyle = "rgba(" + pal.lineAccentRGB + "," + (pt * pal.accentAlpha).toFixed(3) + ")";
+              nCtx.lineWidth = 0.9;
+              nCtx.beginPath();
+              nCtx.moveTo(a.x, a.y);
+              nCtx.lineTo(pointer.x, pointer.y);
+              nCtx.stroke();
+            }
+          }
+        }
+
+        for (let i = 0; i < nodes.length; i++) {
+          const p = nodes[i];
+          nCtx.fillStyle = p.accent ? pal.nodeAccent : pal.nodeColor;
+          nCtx.beginPath();
+          nCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          nCtx.fill();
+        }
+
+        requestAnimationFrame(tickNeural);
+      }
+
+      window.addEventListener("pointermove", function (e) {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+      });
+      window.addEventListener("pointerleave", function () {
+        pointer.active = false;
+      });
+      window.addEventListener("resize", initNeuralNodes);
+      initNeuralNodes();
+      tickNeural();
+
+      /* =====================================================
+         3. THREE.JS LOADER WITH FALLBACK
+         ===================================================== */
+      function loadScript(src, onLoad, onError) {
+        const s = document.createElement("script");
+        s.src = src;
+        s.async = true;
+        s.onload = onLoad;
+        s.onerror = onError;
+        document.head.appendChild(s);
+      }
+
+      function enableFallback() {
+        bodyEl.classList.add("use-fallback");
+        heroCopy.classList.add("visible");
+        hintEl.style.display = "none";
+      }
+
+      function startThreeScene() {
+        if (!window.THREE) {
+          enableFallback();
+          return;
+        }
+        try {
+          initMaxLab3D(window.THREE);
+        } catch (err) {
+          console.error("WebGL initialization failed:", err);
+          enableFallback();
+        }
+      }
+
+      loadScript(
+        "./three.min.js",
+        startThreeScene,
+        function () {
+          loadScript(
+            "https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js",
+            startThreeScene,
+            function () {
+              loadScript(
+                "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
+                startThreeScene,
+                enableFallback
+              );
+            }
+          );
+        }
+      );
+
+      /* =====================================================
+         4. REAL-TIME 3D MAXLAB M-CUBE SCENE (THREE.JS)
+            Timeline matched to maxlab-outro-1080p-v2.mp4:
+            0.0–2.2s: 60 glass cubes fly in from left & right
+            2.2–3.5s: 27 core cubes lock into 3x3x3 matrix
+            3.5–4.2s: Optical energy flash + shockwave ring
+            4.2s+:    Sculpted 3D MaxLab M-Cube (interactive)
+         ===================================================== */
+      function initMaxLab3D(THREE) {
+        const canvas = document.getElementById("webgl-canvas");
+        const renderer = new THREE.WebGLRenderer({
+          canvas: canvas,
+          antialias: true,
+          alpha: true,
+          powerPreference: "high-performance"
+        });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight, false);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(
+          36,
+          window.innerWidth / window.innerHeight,
+          0.1,
+          100
+        );
+
+        // Master stage shifted slightly upward to frame the wordmark below cleanly
+        const stage = new THREE.Group();
+        scene.add(stage);
+
+        // Outer interactive rotation holder (tilt -> inner isometric Y)
+        const tiltGroup = new THREE.Group();
+        const isoGroup = new THREE.Group();
+        stage.add(tiltGroup);
+        tiltGroup.add(isoGroup);
+
+        const BASE_TILT_X = Math.atan(1 / Math.SQRT2); // true isometric 35.26°
+        const BASE_ISO_Y = -Math.PI / 4; // -45°
+
+        function updateLayout() {
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          const aspect = w / h;
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(w, h, false);
+          camera.aspect = aspect;
+          camera.updateProjectionMatrix();
+
+          if (w < 640) {
+            camera.position.set(0, 0, 10.6);
+            stage.position.y = 0.85;
+            stage.scale.setScalar(0.86);
+          } else if (w < 1024) {
+            camera.position.set(0, 0, 9.4);
+            stage.position.y = 0.92;
+            stage.scale.setScalar(0.95);
+          } else {
+            camera.position.set(0, 0, 8.8);
+            stage.position.y = 0.98;
+            stage.scale.setScalar(1.0);
+          }
+        }
+        updateLayout();
+
+        // Easing helpers
+        function clamp01(v) {
+          return Math.max(0, Math.min(1, v));
+        }
+        function easeOutCubic(t) {
+          return 1 - Math.pow(1 - t, 3);
+        }
+        function easeInOutCubic(t) {
+          return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        }
+        function easeOutBack(t) {
+          const c1 = 1.70158;
+          const c3 = c1 + 1;
+          return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+        }
+
+        /* ----- A. 60 GLASS SWARM CUBES (27 core + 33 ambient) ----- */
+        const swarmGroup = new THREE.Group();
+        isoGroup.add(swarmGroup);
+
+        const miniBoxGeo = new THREE.BoxGeometry(0.45, 0.45, 0.45);
+        const miniEdgeGeo = new THREE.EdgesGeometry(miniBoxGeo);
+
+        const swarmCubes = [];
+        const coreTargets = [];
+        const coords = [-0.52, 0, 0.52];
+        for (let ix = 0; ix < 3; ix++) {
+          for (let iy = 0; iy < 3; iy++) {
+            for (let iz = 0; iz < 3; iz++) {
+              coreTargets.push(new THREE.Vector3(coords[ix], coords[iy], coords[iz]));
+            }
+          }
+        }
+
+        const TOTAL_SWARM = 60;
+        for (let i = 0; i < TOTAL_SWARM; i++) {
+          const isCore = i < 27;
+          const side = i % 2 === 0 ? -1 : 1;
+          const isCyanEdge = (i % 3) !== 2;
+
+          const bodyMat = new THREE.MeshBasicMaterial({
+            color: isCyanEdge ? 0x0b2239 : 0x1e1338,
+            transparent: true,
+            opacity: 0.34,
+            depthWrite: false
+          });
+          const edgeMat = new THREE.LineBasicMaterial({
+            color: isCyanEdge ? 0x22d3ee : 0xa855f7,
+            transparent: true,
+            opacity: 0.92
+          });
+
+          const holder = new THREE.Group();
+          const mesh = new THREE.Mesh(miniBoxGeo, bodyMat);
+          const edges = new THREE.LineSegments(miniEdgeGeo, edgeMat);
+          holder.add(mesh);
+          holder.add(edges);
+          swarmGroup.add(holder);
+
+          const startPos = new THREE.Vector3(
+            side * (5.2 + Math.random() * 4.2),
+            (Math.random() - 0.5) * 4.6,
+            (Math.random() - 0.5) * 4.8
+          );
+          const midOffset = new THREE.Vector3(
+            side * (1.2 + Math.random() * 1.4),
+            (Math.random() - 0.5) * 2.4,
+            (Math.random() - 0.5) * 2.4
+          );
+          const scatterPos = new THREE.Vector3(
+            (Math.random() - 0.5) * 11,
+            (Math.random() - 0.5) * 7,
+            (Math.random() - 0.5) * 8
+          );
+
+          swarmCubes.push({
+            holder: holder,
+            bodyMat: bodyMat,
+            edgeMat: edgeMat,
+            isCore: isCore,
+            isCyanEdge: isCyanEdge,
+            startPos: startPos,
+            midOffset: midOffset,
+            targetPos: isCore ? coreTargets[i] : scatterPos,
+            delay: (isCore ? 0 : 0.08) + Math.random() * 0.42,
+            spin: new THREE.Vector3(
+              (Math.random() - 0.5) * 3.8,
+              (Math.random() - 0.5) * 3.8,
+              (Math.random() - 0.5) * 3.8
+            ),
+            baseScale: isCore ? 1.0 : (0.55 + Math.random() * 0.52)
+          });
+        }
+
+        /* ----- B. OPTICAL SHOCKWAVE RING & CENTRAL GLOW ----- */
+        const shockGeo = new THREE.RingGeometry(0.18, 0.34, 72);
+        const shockMat = new THREE.MeshBasicMaterial({
+          color: 0x67e8f9,
+          transparent: true,
+          opacity: 0,
+          side: THREE.DoubleSide,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+        const shockRing = new THREE.Mesh(shockGeo, shockMat);
+        stage.add(shockRing);
+
+        const shockGeo2 = new THREE.RingGeometry(0.08, 0.16, 72);
+        const shockMat2 = new THREE.MeshBasicMaterial({
+          color: 0x818cf8,
+          transparent: true,
+          opacity: 0,
+          side: THREE.DoubleSide,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+        const shockRing2 = new THREE.Mesh(shockGeo2, shockMat2);
+        stage.add(shockRing2);
+
+        /* ----- C. SCULPTED 3D MAXLAB M-CUBE ----- */
+        const heroGroup = new THREE.Group();
+        isoGroup.add(heroGroup);
+
+        const shaderMaterials = [];
+        const edgeMaterials = [];
+
+        function createGradientShader(colorA, colorB, colorC, axisMix) {
+          const mat = new THREE.ShaderMaterial({
+            uniforms: {
+              uColorA: { value: new THREE.Color(colorA) },
+              uColorB: { value: new THREE.Color(colorB) },
+              uColorC: { value: new THREE.Color(colorC) },
+              uAxis: { value: new THREE.Vector3(axisMix[0], axisMix[1], axisMix[2]) },
+              uOpacity: { value: 1.0 },
+              uXray: { value: 0.0 },
+              uTime: { value: 0.0 },
+              uRimColor: { value: new THREE.Color(0x9befff) }
+            },
+            vertexShader: [
+              "varying vec3 vLocalPos;",
+              "varying vec3 vNormalView;",
+              "varying vec3 vViewPos;",
+              "void main() {",
+              "  vLocalPos = position;",
+              "  vec4 mvPos = modelViewMatrix * vec4(position, 1.0);",
+              "  vViewPos = -mvPos.xyz;",
+              "  vNormalView = normalize(normalMatrix * normal);",
+              "  gl_Position = projectionMatrix * mvPos;",
+              "}"
+            ].join("\n"),
+            fragmentShader: [
+              "uniform vec3 uColorA;",
+              "uniform vec3 uColorB;",
+              "uniform vec3 uColorC;",
+              "uniform vec3 uAxis;",
+              "uniform float uOpacity;",
+              "uniform float uXray;",
+              "uniform float uTime;",
+              "uniform vec3 uRimColor;",
+              "varying vec3 vLocalPos;",
+              "varying vec3 vNormalView;",
+              "varying vec3 vViewPos;",
+              "void main() {",
+              "  float t = clamp(dot(vLocalPos, uAxis) * 0.5 + 0.5, 0.0, 1.0);",
+              "  vec3 base = t < 0.5",
+              "    ? mix(uColorA, uColorB, t * 2.0)",
+              "    : mix(uColorB, uColorC, (t - 0.5) * 2.0);",
+              "  vec3 n = normalize(vNormalView);",
+              "  vec3 v = normalize(vViewPos);",
+              "  float fresnel = pow(1.0 - max(dot(n, v), 0.0), 2.4);",
+              "  float spec = pow(max(dot(reflect(-normalize(vec3(0.4, 0.75, 0.65)), n), v), 0.0), 18.0);",
+              "  float shimmer = 0.04 * sin(uTime * 1.9 + vLocalPos.x * 2.6 + vLocalPos.y * 2.2);",
+              "  vec3 col = base + uRimColor * fresnel * (0.28 + uXray * 0.55) + vec3(0.95) * spec * 0.22 + shimmer;",
+              "  float alpha = uOpacity * mix(1.0, 0.24 + fresnel * 0.45, uXray);",
+              "  gl_FragColor = vec4(col, alpha);",
+              "}"
+            ].join("\n"),
+            transparent: true,
+            depthWrite: true
+          });
+          shaderMaterials.push(mat);
+          return mat;
+        }
+
+        function createEdgeMat(hex) {
+          const em = new THREE.LineBasicMaterial({
+            color: hex,
+            transparent: true,
+            opacity: 0.28
+          });
+          edgeMaterials.push(em);
+          return em;
+        }
+
+        function buildPart(geometry, shaderMat, edgeHex) {
+          const group = new THREE.Group();
+          const mesh = new THREE.Mesh(geometry, shaderMat);
+          const edges = new THREE.LineSegments(
+            new THREE.EdgesGeometry(geometry, 26),
+            createEdgeMat(edgeHex)
+          );
+          group.add(mesh);
+          group.add(edges);
+          return { group: group, mesh: mesh, edges: edges, mat: shaderMat };
+        }
+
+        // 1. Top Crown (+Y): sleek beveled rhombus plate matching the video frame
+        const crownShape = new THREE.Shape();
+        crownShape.moveTo(-0.98, -0.98);
+        crownShape.lineTo(0.98, -0.98);
+        crownShape.lineTo(0.98, 0.98);
+        crownShape.lineTo(-0.98, 0.98);
+        crownShape.closePath();
+
+        const crownGeo = new THREE.ExtrudeGeometry(crownShape, {
+          depth: 0.19,
+          bevelEnabled: true,
+          bevelThickness: 0.03,
+          bevelSize: 0.03,
+          bevelSegments: 2
+        });
+        crownGeo.center();
+        crownGeo.rotateX(Math.PI / 2);
+
+        const crownMat = createGradientShader(0x5eead4, 0x22d3ee, 0x38bdf8, [0.55, 0.1, -0.55]);
+        const topCrown = buildPart(crownGeo, crownMat, 0x67e8f9);
+        const topBasePos = new THREE.Vector3(0, 0.89, 0);
+        topCrown.group.position.copy(topBasePos);
+        heroGroup.add(topCrown.group);
+
+        // 2. Front-Left M-Wing (+Z face, exact iconic M left half)
+        const leftWingShape = new THREE.Shape();
+        leftWingShape.moveTo(-0.98, -0.98);
+        leftWingShape.lineTo(-0.98, 0.78);
+        leftWingShape.lineTo(-0.46, 0.78);
+        leftWingShape.lineTo(1.0, 0.24);
+        leftWingShape.lineTo(1.0, -0.44);
+        leftWingShape.lineTo(-0.32, -0.02);
+        leftWingShape.lineTo(-0.32, -0.98);
+        leftWingShape.closePath();
+
+        const wingExtrudeOpts = {
+          depth: 0.28,
+          bevelEnabled: true,
+          bevelThickness: 0.025,
+          bevelSize: 0.025,
+          bevelSegments: 2
+        };
+
+        const leftWingGeo = new THREE.ExtrudeGeometry(leftWingShape, wingExtrudeOpts);
+        const leftWingMat = createGradientShader(0x0ea5e9, 0x22d3ee, 0x2563eb, [0.55, -0.55, 0.1]);
+        const leftWing = buildPart(leftWingGeo, leftWingMat, 0x38bdf8);
+        const leftBasePos = new THREE.Vector3(0, 0, 0.70);
+        leftWing.group.position.copy(leftBasePos);
+        heroGroup.add(leftWing.group);
+
+        // 3. Front-Right M-Wing (+X face, exact mirror across x=z)
+        const rightWingShape = new THREE.Shape();
+        rightWingShape.moveTo(0.98, -0.98);
+        rightWingShape.lineTo(0.98, 0.78);
+        rightWingShape.lineTo(0.46, 0.78);
+        rightWingShape.lineTo(-1.0, 0.24);
+        rightWingShape.lineTo(-1.0, -0.44);
+        rightWingShape.lineTo(0.32, -0.02);
+        rightWingShape.lineTo(0.32, -0.98);
+        rightWingShape.closePath();
+
+        const rightWingGeo = new THREE.ExtrudeGeometry(rightWingShape, wingExtrudeOpts);
+        const rightWingMat = createGradientShader(0x3b82f6, 0x6366f1, 0x7c3aed, [-0.55, -0.55, 0.1]);
+        const rightWing = buildPart(rightWingGeo, rightWingMat, 0x818cf8);
+        rightWing.group.rotation.y = Math.PI / 2;
+        const rightBasePos = new THREE.Vector3(0.70, 0, 0);
+        rightWing.group.position.copy(rightBasePos);
+        heroGroup.add(rightWing.group);
+
+        // 4. Back Structural Arch Plates (-Z and -X) for full 360° beauty
+        const backPlateGeo = new THREE.ExtrudeGeometry(leftWingShape, {
+          depth: 0.20,
+          bevelEnabled: true,
+          bevelThickness: 0.02,
+          bevelSize: 0.02,
+          bevelSegments: 2
+        });
+        const backMatA = createGradientShader(0x0f2544, 0x1d4ed8, 0x312e81, [0.4, -0.5, 0.2]);
+        const backWingZ = buildPart(backPlateGeo, backMatA, 0x38bdf8);
+        backWingZ.group.position.set(0, 0, -0.92);
+        heroGroup.add(backWingZ.group);
+
+        const backPlateGeoR = new THREE.ExtrudeGeometry(rightWingShape, {
+          depth: 0.20,
+          bevelEnabled: true,
+          bevelThickness: 0.02,
+          bevelSize: 0.02,
+          bevelSegments: 2
+        });
+        const backMatB = createGradientShader(0x1e1b4b, 0x3730a3, 0x4c1d95, [-0.4, -0.5, 0.2]);
+        const backWingX = buildPart(backPlateGeoR, backMatB, 0x818cf8);
+        backWingX.group.rotation.y = Math.PI / 2;
+        backWingX.group.position.set(-0.92, 0, 0);
+        heroGroup.add(backWingX.group);
+
+        // 5. Bottom Inner Diamond Pedestal (contrasting navy/indigo facet under M arch)
+        const pedGeo = new THREE.BoxGeometry(1.16, 0.22, 1.16);
+        const pedMat = createGradientShader(0x1e3a8a, 0x3730a3, 0x4f46e5, [0.5, 0.2, 0.5]);
+        const pedestal = buildPart(pedGeo, pedMat, 0x6366f1);
+        const pedBasePos = new THREE.Vector3(0.06, -0.84, 0.06);
+        pedestal.group.position.copy(pedBasePos);
+        heroGroup.add(pedestal.group);
+
+        // 6. Inner Pulsing AI Neuro-Core (Octahedron + twin orbital rings)
+        const coreGroup = new THREE.Group();
+        heroGroup.add(coreGroup);
+
+        const coreGeo = new THREE.OctahedronGeometry(0.42, 0);
+        const coreMat = new THREE.MeshBasicMaterial({
+          color: 0x22d3ee,
+          transparent: true,
+          opacity: 0.42,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+        const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+        coreGroup.add(coreMesh);
+
+        const coreWireMat = new THREE.LineBasicMaterial({
+          color: 0xa5f3fc,
+          transparent: true,
+          opacity: 0.85
+        });
+        const coreWire = new THREE.LineSegments(new THREE.EdgesGeometry(coreGeo), coreWireMat);
+        coreGroup.add(coreWire);
+
+        const orbitGeo1 = new THREE.TorusGeometry(0.66, 0.015, 10, 64);
+        const orbitMat1 = new THREE.MeshBasicMaterial({
+          color: 0x38bdf8,
+          transparent: true,
+          opacity: 0.55
+        });
+        const orbit1 = new THREE.Mesh(orbitGeo1, orbitMat1);
+        orbit1.rotation.x = Math.PI / 2.2;
+        coreGroup.add(orbit1);
+
+        const orbitGeo2 = new THREE.TorusGeometry(0.76, 0.012, 10, 64);
+        const orbitMat2 = new THREE.MeshBasicMaterial({
+          color: 0x818cf8,
+          transparent: true,
+          opacity: 0.45
+        });
+        const orbit2 = new THREE.Mesh(orbitGeo2, orbitMat2);
+        orbit2.rotation.y = Math.PI / 3;
+        orbit2.rotation.x = Math.PI / 4;
+        coreGroup.add(orbit2);
+
+        // Store exploded offsets for X-Ray & click impulse
+        const explodeParts = [
+          { obj: topCrown.group, base: topBasePos.clone(), dir: new THREE.Vector3(0, 0.72, 0) },
+          { obj: leftWing.group, base: leftBasePos.clone(), dir: new THREE.Vector3(0, -0.05, 0.62) },
+          { obj: rightWing.group, base: rightBasePos.clone(), dir: new THREE.Vector3(0.62, -0.05, 0) },
+          { obj: backWingZ.group, base: new THREE.Vector3(0, 0, -0.92), dir: new THREE.Vector3(0, 0, -0.58) },
+          { obj: backWingX.group, base: new THREE.Vector3(-0.92, 0, 0), dir: new THREE.Vector3(-0.58, 0, 0) },
+          { obj: pedestal.group, base: pedBasePos.clone(), dir: new THREE.Vector3(0, -0.62, 0) }
+        ];
+
+        /* ----- D. THEME SYNC FOR 3D MATERIALS ----- */
+        function sync3DTheme(theme) {
+          const isLight = theme === "light";
+
+          // Swarm cube palettes
+          for (let i = 0; i < swarmCubes.length; i++) {
+            const c = swarmCubes[i];
+            if (isLight) {
+              c.bodyMat.color.setHex(c.isCyanEdge ? 0xbae6fd : 0xc7d2fe);
+              c.edgeMat.color.setHex(c.isCyanEdge ? 0x0284c7 : 0x1d4ed8);
+            } else {
+              c.bodyMat.color.setHex(c.isCyanEdge ? 0x0b2239 : 0x1e1338);
+              c.edgeMat.color.setHex(c.isCyanEdge ? 0x22d3ee : 0xa855f7);
+            }
+          }
+
+          // Hero cube gradients
+          if (isLight) {
+            crownMat.uniforms.uColorA.value.setHex(0x0ea5e9);
+            crownMat.uniforms.uColorB.value.setHex(0x0284c7);
+            crownMat.uniforms.uColorC.value.setHex(0x1d4ed8);
+            crownMat.uniforms.uRimColor.value.setHex(0x0f172a);
+
+            leftWingMat.uniforms.uColorA.value.setHex(0x0284c7);
+            leftWingMat.uniforms.uColorB.value.setHex(0x1d4ed8);
+            leftWingMat.uniforms.uColorC.value.setHex(0x0f172a);
+            leftWingMat.uniforms.uRimColor.value.setHex(0x38bdf8);
+
+            rightWingMat.uniforms.uColorA.value.setHex(0x1d4ed8);
+            rightWingMat.uniforms.uColorB.value.setHex(0x1e3a8a);
+            rightWingMat.uniforms.uColorC.value.setHex(0x0f172a);
+            rightWingMat.uniforms.uRimColor.value.setHex(0x60a5fa);
+
+            pedMat.uniforms.uColorA.value.setHex(0x0f172a);
+            pedMat.uniforms.uColorB.value.setHex(0x1e293b);
+            pedMat.uniforms.uColorC.value.setHex(0x1d4ed8);
+
+            coreMat.color.setHex(0x0284c7);
+            coreMat.blending = THREE.NormalBlending;
+            coreWireMat.color.setHex(0x0f172a);
+            orbitMat1.color.setHex(0x0284c7);
+            orbitMat2.color.setHex(0x1d4ed8);
+
+            shockMat.color.setHex(0x0284c7);
+            shockMat.blending = THREE.NormalBlending;
+            shockMat2.color.setHex(0x1d4ed8);
+            shockMat2.blending = THREE.NormalBlending;
+
+            edgeMaterials.forEach(function (em) {
+              em.color.setHex(0x0f172a);
+            });
+          } else {
+            crownMat.uniforms.uColorA.value.setHex(0x5eead4);
+            crownMat.uniforms.uColorB.value.setHex(0x22d3ee);
+            crownMat.uniforms.uColorC.value.setHex(0x38bdf8);
+            crownMat.uniforms.uRimColor.value.setHex(0x9befff);
+
+            leftWingMat.uniforms.uColorA.value.setHex(0x0ea5e9);
+            leftWingMat.uniforms.uColorB.value.setHex(0x22d3ee);
+            leftWingMat.uniforms.uColorC.value.setHex(0x2563eb);
+            leftWingMat.uniforms.uRimColor.value.setHex(0x9befff);
+
+            rightWingMat.uniforms.uColorA.value.setHex(0x3b82f6);
+            rightWingMat.uniforms.uColorB.value.setHex(0x6366f1);
+            rightWingMat.uniforms.uColorC.value.setHex(0x7c3aed);
+            rightWingMat.uniforms.uRimColor.value.setHex(0xc4b5fd);
+
+            pedMat.uniforms.uColorA.value.setHex(0x1e3a8a);
+            pedMat.uniforms.uColorB.value.setHex(0x3730a3);
+            pedMat.uniforms.uColorC.value.setHex(0x4f46e5);
+
+            coreMat.color.setHex(0x22d3ee);
+            coreMat.blending = THREE.AdditiveBlending;
+            coreWireMat.color.setHex(0xa5f3fc);
+            orbitMat1.color.setHex(0x38bdf8);
+            orbitMat2.color.setHex(0x818cf8);
+
+            shockMat.color.setHex(0x67e8f9);
+            shockMat.blending = THREE.AdditiveBlending;
+            shockMat2.color.setHex(0x818cf8);
+            shockMat2.blending = THREE.AdditiveBlending;
+
+            edgeMaterials[0].color.setHex(0x67e8f9);
+            edgeMaterials[1].color.setHex(0x38bdf8);
+            edgeMaterials[2].color.setHex(0x818cf8);
+            edgeMaterials[3].color.setHex(0x38bdf8);
+            edgeMaterials[4].color.setHex(0x818cf8);
+            edgeMaterials[5].color.setHex(0x6366f1);
+          }
+          coreMat.needsUpdate = true;
+          shockMat.needsUpdate = true;
+          shockMat2.needsUpdate = true;
+        }
+
+        sync3DTheme(currentTheme);
+        onThemeChangedCallback = sync3DTheme;
+
+        /* ----- E. INTERACTION: 360° DRAG + INERTIA + TAP IMPULSE ----- */
+        let isDragging = false;
+        let dragMoved = false;
+        let downX = 0;
+        let downY = 0;
+        let lastX = 0;
+        let lastY = 0;
+        let userRotX = 0;
+        let userRotY = 0;
+        let velX = 0;
+        let velY = 0;
+        let lastInteractionAt = 0;
+        let pulseBoost = 0;
+        let hasInteracted = false;
+
+        canvas.addEventListener("pointerdown", function (e) {
+          isDragging = true;
+          dragMoved = false;
+          downX = lastX = e.clientX;
+          downY = lastY = e.clientY;
+          velX = 0;
+          velY = 0;
+          lastInteractionAt = performance.now();
+          if (canvas.setPointerCapture) {
+            try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+        });
+
+        canvas.addEventListener("pointermove", function (e) {
+          if (!isDragging) return;
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          lastX = e.clientX;
+          lastY = e.clientY;
+
+          if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) {
+            dragMoved = true;
+            if (!hasInteracted) {
+              hasInteracted = true;
+              hintEl.classList.add("dimmed");
+            }
+          }
+
+          userRotY += dx * 0.009;
+          userRotX += dy * 0.009;
+          velY = dx * 0.009;
+          velX = dy * 0.009;
+          lastInteractionAt = performance.now();
+        });
+
+        function onPointerEnd() {
+          if (!isDragging) return;
+          isDragging = false;
+          if (!dragMoved && timeline >= 3.8) {
+            // Short crisp tap/click impulse: quick exploded burst exposing AI core
+            pulseBoost = 1.0;
+            if (!hasInteracted) {
+              hasInteracted = true;
+              hintEl.classList.add("dimmed");
+            }
+          }
+          lastInteractionAt = performance.now();
+        }
+
+        canvas.addEventListener("pointerup", onPointerEnd);
+        canvas.addEventListener("pointercancel", onPointerEnd);
+
+        /* ----- F. ANIMATION LOOP & TIMELINE ----- */
+        let timeline = 0;
+        let prevTime = performance.now();
+        let heroRevealed = false;
+        let xrayLerp = 0;
+
+        function restartAssembly() {
+          timeline = 0;
+          heroRevealed = false;
+          pulseBoost = 0;
+          userRotX = 0;
+          userRotY = 0;
+          velX = 0;
+          velY = 0;
+          heroCopy.classList.remove("visible");
+          hintEl.classList.remove("visible");
+          flashEl.style.opacity = "0";
+          swarmGroup.visible = true;
+          heroGroup.visible = false;
+        }
+        onReplayCallback = restartAssembly;
+
+        // Initial visibility
+        heroGroup.visible = false;
+
+        function animate(now) {
+          requestAnimationFrame(animate);
+
+          const dt = Math.min((now - prevTime) / 1000, 0.05);
+          prevTime = now;
+          timeline += dt;
+          const elapsed = now * 0.001;
+
+          // Update shader clock
+          for (let i = 0; i < shaderMaterials.length; i++) {
+            shaderMaterials[i].uniforms.uTime.value = elapsed;
+          }
+
+          /* 1) SWARM PHASE: 0.0s -> 3.9s */
+          if (timeline < 4.15) {
+            swarmGroup.visible = true;
+            for (let i = 0; i < swarmCubes.length; i++) {
+              const c = swarmCubes[i];
+              const localT = clamp01((timeline - c.delay) / (2.05 - c.delay * 0.35));
+
+              if (c.isCore) {
+                const eIn = easeInOutCubic(localT);
+                const px = THREE.MathUtils.lerp(c.startPos.x, c.targetPos.x, eIn) + Math.sin(localT * Math.PI) * c.midOffset.x;
+                const py = THREE.MathUtils.lerp(c.startPos.y, c.targetPos.y, eIn) + Math.sin(localT * Math.PI) * c.midOffset.y * 0.55;
+                const pz = THREE.MathUtils.lerp(c.startPos.z, c.targetPos.z, eIn) + Math.sin(localT * Math.PI) * c.midOffset.z * 0.55;
+                c.holder.position.set(px, py, pz);
+
+                const spinRemain = 1 - easeOutCubic(localT);
+                c.holder.rotation.set(
+                  c.spin.x * spinRemain * 1.6,
+                  c.spin.y * spinRemain * 1.6,
+                  c.spin.z * spinRemain * 1.6
+                );
+
+                // Fade out as energy flash consumes the 3x3x3 cube
+                const flashOut = clamp01((timeline - 3.45) / 0.42);
+                const s = c.baseScale * (0.7 + 0.3 * eIn) * (1 - flashOut * 0.35);
+                c.holder.scale.setScalar(Math.max(0.01, s));
+                c.bodyMat.opacity = 0.36 * (1 - flashOut);
+                c.edgeMat.opacity = 0.94 * (1 - flashOut);
+              } else {
+                // Ambient cubes sweep inward then scatter into light particles
+                const flyT = clamp01((timeline - c.delay) / 2.9);
+                if (flyT < 0.65) {
+                  const p = easeOutCubic(flyT / 0.65);
+                  c.holder.position.set(
+                    THREE.MathUtils.lerp(c.startPos.x, c.midOffset.x * 1.4, p),
+                    THREE.MathUtils.lerp(c.startPos.y, c.midOffset.y * 1.3, p),
+                    THREE.MathUtils.lerp(c.startPos.z, c.midOffset.z * 1.3, p)
+                  );
+                } else {
+                  const p2 = easeInOutCubic((flyT - 0.65) / 0.35);
+                  c.holder.position.set(
+                    THREE.MathUtils.lerp(c.midOffset.x * 1.4, c.targetPos.x, p2),
+                    THREE.MathUtils.lerp(c.midOffset.y * 1.3, c.targetPos.y, p2),
+                    THREE.MathUtils.lerp(c.midOffset.z * 1.3, c.targetPos.z, p2)
+                  );
+                }
+                c.holder.rotation.x += c.spin.x * dt * 0.65;
+                c.holder.rotation.y += c.spin.y * dt * 0.65;
+                const fadeOut = clamp01((timeline - 2.65) / 1.0);
+                c.holder.scale.setScalar(Math.max(0.01, c.baseScale * (1 - fadeOut * 0.7)));
+                c.bodyMat.opacity = 0.24 * (1 - fadeOut);
+                c.edgeMat.opacity = 0.78 * (1 - fadeOut);
+              }
+            }
+          } else {
+            swarmGroup.visible = false;
+          }
+
+          /* 2) OPTICAL ENERGY FLASH & SHOCKWAVE: 3.35s -> 4.35s */
+          if (timeline >= 3.35 && timeline <= 4.55) {
+            const ft = clamp01((timeline - 3.35) / 1.15);
+            const flashBell = Math.sin(clamp01((timeline - 3.42) / 0.62) * Math.PI);
+            const maxFlash = currentTheme === "light" ? 0.55 : 0.92;
+            flashEl.style.opacity = (Math.max(0, flashBell) * maxFlash).toFixed(3);
+
+            const ringScale = 0.6 + easeOutCubic(ft) * 14.5;
+            shockRing.scale.setScalar(ringScale);
+            shockMat.opacity = (1 - ft) * (currentTheme === "light" ? 0.48 : 0.85);
+
+            const ft2 = clamp01((timeline - 3.48) / 1.05);
+            shockRing2.scale.setScalar(0.5 + easeOutCubic(ft2) * 11.2);
+            shockMat2.opacity = (1 - ft2) * (currentTheme === "light" ? 0.36 : 0.7);
+          } else {
+            flashEl.style.opacity = "0";
+            shockMat.opacity = 0;
+            shockMat2.opacity = 0;
+          }
+
+          /* 3) HERO M-CUBE REVEAL: 3.55s+ */
+          if (timeline >= 3.55) {
+            heroGroup.visible = true;
+            const revealT = clamp01((timeline - 3.55) / 0.75);
+            const heroScale = easeOutBack(revealT) * 1.04;
+            heroGroup.scale.setScalar(heroScale);
+
+            for (let i = 0; i < shaderMaterials.length; i++) {
+              shaderMaterials[i].uniforms.uOpacity.value = easeOutCubic(revealT);
+            }
+          }
+
+          if (timeline >= 4.0 && !heroRevealed) {
+            heroRevealed = true;
+            heroCopy.classList.add("visible");
+            hintEl.classList.add("visible");
+          }
+
+          /* 4) X-RAY & TAP EXPLOSION INTERPOLATION */
+          const targetXray = xrayActive ? 1.0 : 0.0;
+          xrayLerp += (targetXray - xrayLerp) * Math.min(dt * 5.8, 1);
+
+          if (pulseBoost > 0.001) {
+            pulseBoost *= Math.pow(0.06, dt);
+          } else {
+            pulseBoost = 0;
+          }
+
+          const explodeAmt = Math.min(1.15, xrayLerp * 0.92 + pulseBoost * 0.56);
+
+          for (let i = 0; i < explodeParts.length; i++) {
+            const p = explodeParts[i];
+            p.obj.position.set(
+              p.base.x + p.dir.x * explodeAmt,
+              p.base.y + p.dir.y * explodeAmt,
+              p.base.z + p.dir.z * explodeAmt
+            );
+          }
+
+          for (let i = 0; i < shaderMaterials.length; i++) {
+            shaderMaterials[i].uniforms.uXray.value = xrayLerp;
+          }
+          for (let i = 0; i < edgeMaterials.length; i++) {
+            edgeMaterials[i].opacity = THREE.MathUtils.lerp(0.28, 0.92, xrayLerp);
+          }
+
+          // Animate inner AI neuro-core
+          coreGroup.rotation.y += dt * (0.9 + xrayLerp * 1.2 + pulseBoost * 2.5);
+          coreGroup.rotation.x += dt * (0.45 + xrayLerp * 0.6);
+          orbit1.rotation.z -= dt * (1.2 + xrayLerp * 1.4);
+          orbit2.rotation.z += dt * (0.9 + xrayLerp * 1.1);
+          const corePulse = 1 + Math.sin(elapsed * 3.1) * 0.07 + pulseBoost * 0.25;
+          coreGroup.scale.setScalar(corePulse);
+          coreMat.opacity = THREE.MathUtils.lerp(currentTheme === "light" ? 0.32 : 0.42, 0.85, Math.max(xrayLerp, pulseBoost));
+          coreWireMat.opacity = THREE.MathUtils.lerp(0.65, 1.0, Math.max(xrayLerp, pulseBoost));
+
+          /* 5) ROTATION, INERTIA & GENTLE RETURN TO ISOMETRY */
+          if (!isDragging) {
+            userRotY += velY;
+            userRotX += velX;
+            velX *= Math.pow(0.08, dt);
+            velY *= Math.pow(0.08, dt);
+
+            if (now - lastInteractionAt > 3600) {
+              userRotX += (0 - userRotX) * Math.min(dt * 1.6, 1);
+              userRotY += (0 - userRotY) * Math.min(dt * 1.6, 1);
+            }
+          }
+
+          // Subtle breathing + magnetic hover drift during hero phase
+          const introSpin = timeline < 3.55 ? (1 - easeOutCubic(clamp01(timeline / 3.55))) * -0.9 : 0;
+          const idleY = timeline >= 3.55 ? Math.sin(elapsed * 0.85) * 0.14 : 0;
+          const idleX = timeline >= 3.55 ? Math.cos(elapsed * 0.65) * 0.06 : 0;
+          const floatY = timeline >= 3.55 ? Math.sin(elapsed * 1.25) * 0.085 : 0;
+
+          tiltGroup.rotation.x = BASE_TILT_X + idleX + userRotX;
+          isoGroup.rotation.y = BASE_ISO_Y + introSpin + idleY + userRotY;
+          tiltGroup.position.y = floatY;
+
+          renderer.render(scene, camera);
+        }
+
+        window.addEventListener("resize", updateLayout);
+        requestAnimationFrame(animate);
+      }
+    })();
+  </script>
+</body>
+</html>
